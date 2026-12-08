@@ -126,7 +126,7 @@ writes the brief. See the repo README.)
   never evidence: open the cited span yourself with a targeted read
   (offset/limit or `sed -n`) and widen it until the claim can be checked
   against the surrounding text, not against the pointer's own summary - in
-  the grounded study seats' pointers opened 0.83-0.97 of the time but a
+  the grounded study, 0.92-0.97 of the seats' claims had a pointer that opened, but a
   judge found the opened text supported the claim only 0.50-0.81 of the
   time, a lower bound since an excerpt can miss support elsewhere in the
   file (`validation/grounded/RESULTS.md`), so an open pointer alone does not

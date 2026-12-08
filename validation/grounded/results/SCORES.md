@@ -1,3 +1,13 @@
+> **Correction note (v1.1.14).** This table is kept exactly as the aggregator
+> printed it. Under the protocol, the `A_2seat` strict `decision_correct` is 0
+> on g04, g06, g07 and g10 (their solos split; the registered rule scores a
+> split union 0), and its "derived" note misses g06 and g10; the strict mean is
+> +0.33 rather than −0.06 and the sensitivity mean +0.17 rather than +0.06.
+> The registered must-catch mean is −0.17 (−0.18 below is from the direct
+> judgment). S_codex grounding on g04 is 0.75, not 0.00. The `A_2seat`
+> false-objection mean is the judge's direct count, not an upper bound. See
+> [`../RESULTS.md`](../RESULTS.md#corrections-in-v1114).
+
 ```
 decision | arm | judge | decision_correct | must_catch | false_obj | grounding | support
 g01 | S_claude | codex | 0.5 | 0.67 (4/6) | 2 | 1.00 | 0.54

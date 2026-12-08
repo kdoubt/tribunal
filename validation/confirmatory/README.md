@@ -9,7 +9,9 @@ re-review correctly noted they could not *confirm* anything: the judge shared th
 orchestrator's vendor, the arms didn't isolate components, the panel memo was
 orchestrator-assembled, and n was tiny with an undisclosed scorer and
 instruction-only blinding. This directory is the pre-registered study that
-removes all four, so its result is load-bearing either way. "Pre-registered"
+set out to remove all four, so its result is load-bearing either way. (As
+executed, the panel memos still carried a heading that identifies them as the
+panel's; see deviation 4 in RESULTS, added in v1.1.14.) "Pre-registered"
 here means pre-committed in this repository by the operator before the run
 (decision set and sealed truths committed at 17:19, results at 17:56 the same
 day); nothing was registered with an external party.
@@ -29,8 +31,8 @@ day); nothing was registered with an external party.
   judged scores can be independently decoded and checked.
 - [`REPLICATING-THE-JUDGE.md`](REPLICATING-THE-JUDGE.md) - the free,
   bring-your-own-key recipe for running the **designated non-OpenAI second
-  judge** the pre-registered decision rule still awaits (judge only - it
-  stakes no debate seats).
+  judge** (judge only - it stakes no debate seats). It was run on 2026-09-22;
+  see [`SECOND-JUDGE.md`](SECOND-JUDGE.md).
 
 ## Status: RUN COMPLETE (n=20) - no lift observed
 
