@@ -9,6 +9,65 @@ a release is cut; published tags are immutable.
 
 ## [Unreleased]
 
+## [1.1.14] - 2026-12-08
+
+**Record corrections from an external audit of v1.1.13.** The audit reported
+scoring, blinding and bookkeeping errors in both validation studies. Every
+item below was re-derived from the published files (and, for the g04
+grounding item, from the private artifact the seat was given) before
+anything changed; audit items that could not be reproduced were left out.
+Corrections to published validation text only; `core/` untouched. PATCH.
+
+- `validation/grounded/RESULTS.md`: the strict `decision_correct` rule was not
+  applied. The aggregator replaced the registered strict score with the
+  judge's direct score of the union memo, and it treated two solos as agreeing
+  when their scores matched rather than their headline calls. With the rule
+  applied (g04, g06, g07 and g10 are splits: their per-question verdict
+  labels differ), the strict mean is **+0.33, not −0.06**, and the
+  sensitivity mean **+0.17, not +0.06** (n=9). The audit found g04 and g07
+  (+0.17); g10 turned up in the re-check and g06 in an independent review of
+  this change. Must-catch is still negative, so the headline is still **no
+  lift**. g02 is a judgement call, disclosed (+0.39 / +0.22 if it is a split
+  too). A new "Corrections in v1.1.14" section records each item with its
+  evidence.
+- Same file: blinding lapse disclosed. Every paired-arm grounded judge prompt
+  (all ten `A_2seat` and all ten `A_panel`) carried arm-identifying text, including the literal `A_2seat = union of two
+  isolated Round 0 memos` line. The two arms were judged on very unequal
+  lengths: the panel's output averaged 37.3% of the union's, and the union
+  caught 16 must-catch items the panel's output did not against 4 the other
+  way. The must-catch mean computed from the solos, as the protocol words it,
+  is −0.17, not −0.18, and is now the headline figure. The stated lift rule
+  now includes its false-objection condition. Panel `grounding_rate` was
+  specified but was not reported, and that is now said.
+- Same file: the solo `decision_correct` means now exclude g01 as the protocol
+  requires (0.56 / 0.67 / 0.83, previously 0.55 / 0.65 / 0.85). Codex grounding
+  is 0.92, not 0.83: g04's Codex memo cited eleven source lines in a declared
+  shorthand that the resolver could not read, and the deviation note that
+  said "Codex cited none" was false; with the shorthand expanded and the
+  study's own resolver re-run, g04 scores 0.75. The union's 2.60
+  false-objection mean is the direct judgment in all ten decisions, not an
+  undeduplicated upper bound (that sum is 3.90).
+- `validation/grounded/results/SCORES.md`: kept as printed, with a correction
+  note at the top.
+- `validation/confirmatory/RESULTS.md`: a fourth deviation in the ambiguous arm.
+  All ten `panel.md` memos open with `Decision memo (independent cross-vendor
+  panel)`, against a protocol that strips arm labels. The second judge's
+  reasons name the framing on 8 of 10 decisions (the audit said 7). Two
+  remaining statements that the second judge had not been run are now scoped
+  to the time of the run, and `confirmatory/README.md` no longer says the
+  decision rule "still awaits" it.
+- `README.md`, `validation/README.md`, `EVALUATING.md`,
+  `adapters/claude-code/SKILL.md`, `validation/confirmatory/README.md`: carry
+  the corrected numbers (pointer range 0.92-0.97) and the blinding caveat.
+  Earlier entries in this file quote the superseded figures and are left as
+  published.
+
+Not changed in this release, and not yet verified here: the protocol
+contradictions (Round 1 relay of uncontested claims, lens cap, hypothesis
+analysis rules), the shell adapter and helper-script defects, and the
+consistency of the worked examples. They need their own checks before any
+fix.
+
 ## [1.1.13] - 2026-09-23
 
 **Two defects shipped in v1.1.10, found by a panel reviewing a draft write-up of that

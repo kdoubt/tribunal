@@ -4,10 +4,12 @@
 > ablation.** It has real confirmatory elements (pre-registration, isolating arms,
 > a judge independent of the seats and orchestrator, oracle-scored known-answer
 > decisions), but also real deviations that keep it short of "confirmatory": an
-> **ex-post oracle-picked best-of-two solo baseline**, a **single** judge (a
-> fourth *model*, gpt-oss, but OpenAI-lineage - not a fourth *vendor*), **no live
+> **ex-post oracle-picked best-of-two solo baseline**, a **single** judge at the
+> time of the run (a fourth *model*, gpt-oss, but OpenAI-lineage - not a fourth
+> *vendor*; a designated second judge was run later, on 2026-09-22), **no live
 > oracle actually invoked**, an ambiguous panel memo rendered **cruder than the
-> pre-registered template fill** (with the rendering control not run), and the
+> pre-registered template fill** (with the rendering control not run) **and
+> headed as the panel's memo**, which the second judge saw and cited, and the
 > pre-registered Round-1 endpoint resting on **n=1**. See Limitations. The
 > "confirmatory" name is the study's label, not a claim that it settled the
 > question. (This caveat was added after an external re-review pushed back on the
@@ -97,7 +99,8 @@ corrected. Full transcript: [`results-raw/c09/`](results-raw/c09/).)
 ## Ambiguous arm (n=10, independent judge)
 
 On all 10 decisions the two seats **agreed** (no Round 1). Judged solo memo vs a mechanically-assembled
-panel memo, blind, by gpt-oss (both metrics):
+panel memo, by gpt-oss with the X/Y order hidden (both metrics; the panel
+memo's own heading still identified it, deviation 4 below):
 
 - **Aggregate rubric score: solo 118, panel 103 - solo wins.**
 - **Forced choice: solo 9, tie 1, panel 0.**
@@ -110,7 +113,8 @@ not complete the primary endpoint and does not declare or refute lift - see
 The blind mapping, verbatim judge prompt, and per-decision reconciliation are
 published in [`results-raw/AUDIT.md`](results-raw/AUDIT.md).
 
-**Three executed deviations on this arm (all disclosed):**
+**Four executed deviations on this arm (all disclosed; the fourth added in
+v1.1.14):**
 
 1. **The panel memo was cruder than the pre-registered rendering.** The protocol
    specified a mechanical fill of `core/templates/verdict.md` from the ledger
@@ -130,8 +134,21 @@ published in [`results-raw/AUDIT.md`](results-raw/AUDIT.md).
    means "Codex solo", and Grok's solo memos were never judged.
 3. **X/Y order was alternated per decision (counterbalanced 5/5), recorded
    before judging** - not randomized as pre-registered.
+4. **The judges could tell which memo was the panel's.** The protocol says
+   memos are stripped of arm labels. All ten ambiguous `panel.md` files open
+   with the heading `Decision memo (independent cross-vendor panel)` and then
+   give `Seat 1 position` and `Seat 2 position`. The second judge received
+   these files unmodified ([`SECOND-JUDGE.md`](SECOND-JUDGE.md)), and its
+   published reasons name that framing on 8 of 10 decisions (c02, c13-c19:
+   "meta-review of two seats", "the 'panel' framing adds unnecessary
+   meta-context", and similar; see
+   [`results-second-judge/scores.json`](results-second-judge/scores.json)).
+   These are the files published as the memos the primary judge scored; its
+   exact input was not kept, and its replies do not mention the framing. How
+   much the framing moved either judge's scores was not measured. Before
+   v1.1.14 this was not disclosed.
 
-Because of (1), read this arm as evidence that the panel's *as-executed* output
+Because of (1) and (4), read this arm as evidence that the panel's *as-executed* output
 did not beat a solo memo under this judge - not as a clean measurement of the
 specified method. The pilot-02 mirror (an orchestrator-*polished* panel memo,
 which may have flattered the panel, still lost or tied on aggregate) is what
@@ -163,8 +180,9 @@ rendering-sensitive and should not be over-read.
   by "lift," and it shows none.
 - The no-lift prior from the pilots **holds, now under a confirmatory attempt at
   n=20 with a judge independent of the seats and orchestrator, oracle scoring, and
-  component-isolating arms** - though under a *single* judge vendor (the
-  pre-registered non-OpenAI second judge was not added; see Limitations), so read
+  component-isolating arms** - though under a *single* judge vendor at the time
+  (the pre-registered non-OpenAI second judge was run only later, on 2026-09-22,
+  and does not complete the primary endpoint; see Limitations), so read
   this as "no lift observed in a stronger confirmatory attempt," not "proven for
   all time."
 
@@ -229,10 +247,11 @@ on the word "confirmatory"):
   9 of 10 and did not complete the primary endpoint. At the time of this write-up the
   two-judge confirmation was a replication
   target, and this result stands under a single independent judge.
-- **The ambiguous arm deviated from its pre-registered execution in three ways**
+- **The ambiguous arm deviated from its pre-registered execution in four ways**
   (panel memo cruder than the specified verdict-template fill; fixed Codex-solo
   instead of per-decision best-solo; alternated rather than randomized X/Y
-  order) - see the Ambiguous arm section and
+  order; a panel memo whose heading identifies it as the panel's) - see
+  the Ambiguous arm section and
   [`results-raw/AUDIT.md`](results-raw/AUDIT.md). The raw-vs-assembled
   panel-rendering control was also not run, and `must_catch_rate` was not
   tabulated per arm. Raw arm transcripts for all 20 decisions are published

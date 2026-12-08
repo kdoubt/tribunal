@@ -61,8 +61,10 @@ that there is no lift and say so.
   outputs.
   **Run complete (three vendors, ten decisions): no lift** - see
   [`grounded/RESULTS.md`](grounded/RESULTS.md): paired panel-minus-union
-  must-catch −0.18 (n=10), decision correctness −0.06 strict / +0.06
-  sensitivity (n=9), false objections 1.10 vs the union's upper-bound 2.60;
+  must-catch −0.17 (n=10), decision correctness +0.33 strict / +0.17
+  sensitivity (n=9) (−0.18, −0.06 and +0.06 before the v1.1.14 scoring correction),
+  false objections 1.10 vs the union's 2.60; judges were not blind to the
+  arm (see its Corrections in v1.1.14);
   Round 1 ran on all ten, overturned no claim, and changed no verdict input's
   direction.
 

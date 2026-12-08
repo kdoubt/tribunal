@@ -51,7 +51,7 @@ In rough order of cost:
    [`validation/grounded/results/`](validation/grounded/results/) publishes its
    raw seat outputs, ledger, packets and judge replies. Open a cited `file:line`
    and see whether the span supports the claim. The grounded study measured this
-   itself: pointers resolved 0.83-0.97 of the time, but a judge found the opened
+   itself: 0.92-0.97 of claims carried a pointer that resolved, but a judge found the opened
    text supported the claim only 0.50-0.81 of the time.
 4. **Run a panel on a decision whose outcome later becomes known**, and report
    whether the verdict held. This is the contribution `CONTRIBUTING.md` most
